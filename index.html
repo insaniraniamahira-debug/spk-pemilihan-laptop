@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPK Pemilihan Laptop - Metode MOORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/konversi.js"></script>
+  <script defer src="js/moora.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke Konten Utama</a>
+
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="#main-content">
+        <span class="brand-ring" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">SPK Pemilihan Laptop</span>
+          <span class="brand-sub">Metode MOORA</span>
+        </span>
+      </a>
+
+      <nav class="nav-group" aria-label="Navigasi tampilan aplikasi" role="tablist">
+        <button class="nav-tab" type="button" role="tab" id="tab-ringkasan" aria-selected="true" aria-controls="view-ringkasan" data-view="ringkasan">Ringkasan</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-data" aria-selected="false" aria-controls="view-data" data-view="data">Data &amp; Rubrik</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-perhitungan" aria-selected="false" aria-controls="view-perhitungan" data-view="perhitungan">Perhitungan</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-bobot" aria-selected="false" aria-controls="view-bobot" data-view="bobot">Bobot &amp; Preferensi</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-secondary btn-secondary-sm" type="button" id="btn-reset-header">Reset Default</button>
+      </div>
+
+      <button class="btn-menu-mobile" type="button" id="btn-open-mobile-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu-sheet">
+        <span class="btn-menu-disc" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </span>
+        <span>Menu</span>
+      </button>
+    </header>
+  </div>
+
+  <main id="main-content" class="main-container" tabindex="-1">
+    <div class="workspace-header">
+      <div>
+        <h1 class="workspace-title" id="workspace-title">Rekomendasi <span class="accent-phrase">Laptop Terbaik</span></h1>
+        <p class="workspace-subtitle" id="workspace-subtitle">Evaluasi laptop kelas high-end berdasarkan performa prosesor, GPU, RAM, refresh rate layar, dan harga.</p>
+      </div>
+      <div class="workspace-meta-row">
+        <span class="tag tag-neutral tabular" id="badge-count">6 Alternatif</span>
+        <span class="tag tag-primary tabular" id="badge-weight-sum">Total Bobot: 1,00</span>
+      </div>
+    </div>
+
+    <div class="mobile-view-strip" role="tablist" aria-label="Pilih tampilan pada perangkat kecil">
+      <button class="nav-tab" type="button" role="tab" aria-selected="true" data-view="ringkasan">Ringkasan</button>
+      <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="data">Data &amp; Rubrik</button>
+      <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="perhitungan">Perhitungan</button>
+      <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="bobot">Bobot</button>
+    </div>
+
+    <div id="loading-banner" class="status-banner status-banner--info" role="status" aria-live="polite">
+      <div class="status-banner-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span>Memuat data awal...</span>
+      </div>
+    </div>
+
+    <div id="app-feedback" class="status-banner" role="status" aria-live="polite" hidden>
+      <div class="status-banner-inner">
+        <span id="app-feedback-icon" aria-hidden="true"></span>
+        <span id="app-feedback-text"></span>
+      </div>
+      <button class="status-close" type="button" id="btn-close-feedback" aria-label="Tutup pemberitahuan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- VIEW 1: RINGKASAN & PERBANDINGAN -->
+    <section id="view-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
+      <div id="ringkasan-empty" class="empty-state" hidden>
+        <h2 class="empty-state-title">Belum ada alternatif laptop</h2>
+        <p class="empty-state-desc">Tambahkan laptop baru atau muat ulang data awal untuk melihat peringkat MOORA.</p>
+        <div class="empty-state-actions">
+          <button class="btn-primary" type="button" id="btn-empty-add">
+            <span>Tambah Laptop</span>
+            <span class="btn-primary-disc" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </span>
+          </button>
+          <button class="btn-secondary" type="button" id="btn-empty-reset">Muat Data Awal</button>
+        </div>
+      </div>
+
+      <div id="ringkasan-content">
+        <div class="grid-12">
+          <div class="col-5">
+            <div class="card-tray">
+              <article class="answer-card" aria-labelledby="winner-heading">
+                <div class="winner-top">
+                  <span class="winner-code" id="winner-code">A01</span>
+                  <span class="tag tag-success" id="winner-rank-badge">Rekomendasi #1</span>
+                </div>
+                <h2 class="winner-name" id="winner-heading">ASUS ROG STRIX SCAR G533QM</h2>
+                <div class="winner-score-row">
+                  <span class="figure-lg tabular" id="winner-yi">0.308596</span>
+                  <span class="figure-unit">Nilai Optimasi (Y<sub>i</sub>)</span>
+                </div>
+                <div class="spec-kv-list" id="winner-specs"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="col-7">
+            <section class="panel" aria-labelledby="chart-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="chart-heading">Peringkat nilai optimasi (Y<sub>i</sub>)</h2>
+                </div>
+              </div>
+              <div class="ranked-bar-list" id="ranked-bars"></div>
+            </section>
+          </div>
+        </div>
+
+        <section class="panel section-gap" aria-labelledby="ranking-table-heading">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="ranking-table-heading">Tabel peringkat alternatif</h2>
+            </div>
+            <div class="toolbar">
+              <button class="btn-secondary btn-secondary-sm" type="button" id="btn-export-csv">Ekspor CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table responsive-stack" id="table-ranking">
+              <thead>
+                <tr>
+                  <th>Peringkat</th>
+                  <th>Kode</th>
+                  <th>Alternatif Laptop</th>
+                  <th class="num-col">Max (Benefit)</th>
+                  <th class="num-col">Min (Cost)</th>
+                  <th class="num-col">Nilai Y<sub>i</sub></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-ranking"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section-gap" aria-labelledby="breakdown-heading">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="breakdown-heading">Rincian kontribusi kriteria terhadap nilai Y<sub>i</sub></h2>
+            </div>
+            <div class="breakdown-picker">
+              <label class="field-label" for="select-breakdown-laptop">Fokus Laptop</label>
+              <select class="field-select field-select-sm" id="select-breakdown-laptop"></select>
+            </div>
+          </div>
+
+          <div class="breakdown-focus-box" id="breakdown-focus-box"></div>
+
+          <div class="table-wrap">
+            <table class="data-table responsive-stack" id="table-breakdown">
+              <thead>
+                <tr>
+                  <th>Peringkat</th>
+                  <th>Laptop</th>
+                  <th class="num-col">+ Processor</th>
+                  <th class="num-col">+ GPU</th>
+                  <th class="num-col">+ RAM</th>
+                  <th class="num-col">+ Layar</th>
+                  <th class="num-col">- Harga</th>
+                  <th class="num-col">= Nilai Y<sub>i</sub></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-breakdown"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section-gap" aria-labelledby="compare-heading">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="compare-heading">Perbandingan head-to-head laptop</h2>
+            </div>
+            <div class="toolbar">
+              <button class="btn-secondary btn-secondary-sm" type="button" id="btn-compare-top3">Pilih Top 3</button>
+            </div>
+          </div>
+
+          <div class="compare-selector-wrap">
+            <div class="compare-chips" id="compare-chips" role="group" aria-label="Pilih 2 hingga 3 laptop untuk dibandingkan"></div>
+            <p class="field-help" id="compare-hint">Pilih 2 sampai 3 laptop untuk membandingkan spesifikasi dan poin kontribusi secara berdampingan.</p>
+          </div>
+
+          <div id="compare-notice" class="empty-state" hidden>
+            <h3 class="empty-state-title">Pilih minimal 2 laptop</h3>
+            <p class="empty-state-desc">Tandai 2 atau 3 laptop di atas untuk melihat perbandingan spesifikasi, harga, dan kontribusi kriteria.</p>
+          </div>
+
+          <div class="table-wrap" id="compare-table-wrap">
+            <table class="data-table responsive-stack" id="table-compare">
+              <thead id="thead-compare"></thead>
+              <tbody id="tbody-compare"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DATA ALTERNATIF & RUBRIK -->
+    <section id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="grid-12">
+        <div class="col-5">
+          <section class="panel" aria-labelledby="form-laptop-heading">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="form-laptop-heading">Tambah alternatif laptop</h2>
+              </div>
+            </div>
+
+            <form id="form-laptop" class="form-stack" novalidate>
+              <input type="hidden" id="edit-kode" value="">
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-nama">Nama Laptop</label>
+                </div>
+                <input class="field-input" type="text" id="input-nama" placeholder="Contoh: ASUS ROG Zephyrus G15" required aria-describedby="err-nama">
+                <div class="field-error" id="err-nama" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5M12 16h.01"></path>
+                  </svg>
+                  <span id="err-nama-text"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-processor">C01 Processor (Benefit)</label>
+                  <span class="field-score-hint tabular" id="preview-c01">Skor: 5</span>
+                </div>
+                <select class="field-select" id="input-processor"></select>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-gpu">C02 GPU (Benefit)</label>
+                  <span class="field-score-hint tabular" id="preview-c02">Skor: 5</span>
+                </div>
+                <select class="field-select" id="input-gpu"></select>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-ram">C03 RAM dalam GB (Benefit)</label>
+                  <span class="field-score-hint tabular" id="preview-c03">Skor: 4</span>
+                </div>
+                <input class="field-input tabular" type="number" id="input-ram" min="1" step="1" value="16" placeholder="Contoh: 16" required aria-describedby="err-ram">
+                <div class="chip-row" aria-label="Pilihan cepat kapasitas RAM">
+                  <button class="chip-btn" type="button" data-target="input-ram" data-val="4">4 GB</button>
+                  <button class="chip-btn" type="button" data-target="input-ram" data-val="8">8 GB</button>
+                  <button class="chip-btn" type="button" data-target="input-ram" data-val="16">16 GB</button>
+                  <button class="chip-btn" type="button" data-target="input-ram" data-val="32">32 GB</button>
+                </div>
+                <div class="field-error" id="err-ram" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5M12 16h.01"></path>
+                  </svg>
+                  <span id="err-ram-text"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-layar">C04 Refresh Rate Layar dalam Hz (Benefit)</label>
+                  <span class="field-score-hint tabular" id="preview-c04">Skor: 3</span>
+                </div>
+                <input class="field-input tabular" type="number" id="input-layar" min="30" step="1" value="144" placeholder="Contoh: 144" required aria-describedby="err-layar">
+                <div class="chip-row" aria-label="Pilihan cepat refresh rate layar">
+                  <button class="chip-btn" type="button" data-target="input-layar" data-val="120">120 Hz</button>
+                  <button class="chip-btn" type="button" data-target="input-layar" data-val="144">144 Hz</button>
+                  <button class="chip-btn" type="button" data-target="input-layar" data-val="165">165 Hz</button>
+                  <button class="chip-btn" type="button" data-target="input-layar" data-val="240">240 Hz</button>
+                </div>
+                <div class="field-error" id="err-layar" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5M12 16h.01"></path>
+                  </svg>
+                  <span id="err-layar-text"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="input-harga">C05 Harga dalam Rupiah (Cost)</label>
+                  <span class="field-score-hint tabular" id="preview-c05">Skor: 3</span>
+                </div>
+                <input class="field-input tabular" type="number" id="input-harga" min="1000000" step="100000" value="18500000" placeholder="Contoh: 18500000" required aria-describedby="help-harga err-harga">
+                <p class="field-help tabular" id="help-harga">Terbaca: Rp 18.500.000 (Cost: skor lebih kecil lebih menguntungkan)</p>
+                <div class="chip-row" aria-label="Pilihan cepat kisaran harga">
+                  <button class="chip-btn" type="button" data-target="input-harga" data-val="14000000">14 Jt</button>
+                  <button class="chip-btn" type="button" data-target="input-harga" data-val="18000000">18 Jt</button>
+                  <button class="chip-btn" type="button" data-target="input-harga" data-val="22500000">22,5 Jt</button>
+                  <button class="chip-btn" type="button" data-target="input-harga" data-val="27500000">27,5 Jt</button>
+                </div>
+                <div class="field-error" id="err-harga" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5M12 16h.01"></path>
+                  </svg>
+                  <span id="err-harga-text"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn-primary" type="submit" id="btn-submit-laptop">
+                  <span id="btn-submit-text">Tambah Laptop</span>
+                  <span class="btn-primary-disc" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </button>
+                <button class="btn-secondary" type="button" id="btn-cancel-edit" hidden>Batal Edit</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="col-7">
+          <section class="panel" aria-labelledby="alt-list-heading">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="alt-list-heading">Daftar alternatif laptop</h2>
+              </div>
+            </div>
+
+            <div id="alt-empty" class="empty-state" hidden>
+              <h3 class="empty-state-title">Daftar alternatif kosong</h3>
+              <p class="empty-state-desc">Tambahkan laptop baru melalui formulir atau muat ulang data awal.</p>
+              <div class="empty-state-actions">
+                <button class="btn-secondary" type="button" id="btn-alt-empty-reset">Muat Data Awal</button>
+              </div>
+            </div>
+
+            <div id="alt-table-wrap" class="table-wrap">
+              <table class="data-table responsive-stack">
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Laptop &amp; Spesifikasi</th>
+                    <th class="num-col">C01</th>
+                    <th class="num-col">C02</th>
+                    <th class="num-col">C03</th>
+                    <th class="num-col">C04</th>
+                    <th class="num-col">C05</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-alternatif"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="section-gap" aria-labelledby="rubrik-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="rubrik-heading">Rubrik penilaian kriteria (C01 - C05)</h2>
+          </div>
+        </div>
+        <div class="accordion-tray" id="accordion-rubrik"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 3: DETAIL PERHITUNGAN MOORA -->
+    <section id="view-perhitungan" role="tabpanel" aria-labelledby="tab-perhitungan" hidden>
+      <div id="calc-empty" class="empty-state" hidden>
+        <h2 class="empty-state-title">Tidak ada matriks untuk dihitung</h2>
+        <p class="empty-state-desc">Tambahkan minimal satu alternatif laptop terlebih dahulu.</p>
+        <div class="empty-state-actions">
+          <button class="btn-secondary" type="button" id="btn-calc-empty-reset">Muat Data Awal</button>
+        </div>
+      </div>
+
+      <div id="calc-content">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Langkah 1: Normalisasi bobot kriteria</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Presisi angka tampilan">
+              <button class="segmented-btn" type="button" id="btn-prec-6" aria-pressed="true" data-prec="6">6 Desimal</button>
+              <button class="segmented-btn" type="button" id="btn-prec-3" aria-pressed="false" data-prec="3">3 Desimal</button>
+            </div>
+          </div>
+          <div class="math-formula-wrap">
+            <div class="math-formula" aria-label="Rumus normalisasi bobot">
+              <span>w<sub>j</sub> =</span>
+              <span class="math-frac">
+                <span class="math-frac-num">W<sub>j</sub></span>
+                <span class="math-frac-den">&sum;<sub>j=1</sub><sup>n</sup> W<sub>j</sub></span>
+              </span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Kriteria</th>
+                  <th>Tipe</th>
+                  <th class="num-col">Bobot Input (W<sub>j</sub>)</th>
+                  <th class="num-col">Bobot Normalisasi (w<sub>j</sub>)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calc-bobot"></tbody>
+              <tfoot id="tfoot-calc-bobot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel section-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Langkah 2: Matriks keputusan awal (X)</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Alternatif</th>
+                  <th class="num-col">C01 (Processor)</th>
+                  <th class="num-col">C02 (GPU)</th>
+                  <th class="num-col">C03 (RAM)</th>
+                  <th class="num-col">C04 (Layar)</th>
+                  <th class="num-col">C05 (Harga)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calc-x"></tbody>
+              <tfoot id="tfoot-calc-x"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel section-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Langkah 3: Matriks normalisasi rasio (X*<sub>ij</sub>)</h2>
+            </div>
+          </div>
+          <div class="math-formula-wrap">
+            <div class="math-formula" aria-label="Rumus normalisasi rasio MOORA">
+              <span>x*<sub>ij</sub> =</span>
+              <span class="math-frac">
+                <span class="math-frac-num">x<sub>ij</sub></span>
+                <span class="math-frac-den">
+                  <span class="math-sqrt">
+                    <span class="math-sqrt-sign">&radic;</span>
+                    <span class="math-sqrt-body">&sum;<sub>i=1</sub><sup>m</sup> x<sub>ij</sub><sup>2</sup></span>
+                  </span>
+                </span>
+              </span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Alternatif</th>
+                  <th class="num-col">C01</th>
+                  <th class="num-col">C02</th>
+                  <th class="num-col">C03</th>
+                  <th class="num-col">C04</th>
+                  <th class="num-col">C05</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calc-norm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel section-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Langkah 4: Matriks optimasi terbobot (y<sub>ij</sub>)</h2>
+            </div>
+          </div>
+          <div class="math-formula-wrap">
+            <div class="math-formula" aria-label="Rumus matriks terbobot">
+              <span>y<sub>ij</sub> = w<sub>j</sub> &times; x*<sub>ij</sub></span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Alternatif</th>
+                  <th class="num-col">C01 (Benefit)</th>
+                  <th class="num-col">C02 (Benefit)</th>
+                  <th class="num-col">C03 (Benefit)</th>
+                  <th class="num-col">C04 (Benefit)</th>
+                  <th class="num-col">C05 (Cost)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calc-weighted"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel section-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Langkah 5: Nilai optimasi akhir (Y<sub>i</sub>)</h2>
+            </div>
+          </div>
+          <div class="math-formula-wrap">
+            <div class="math-formula" aria-label="Rumus nilai optimasi akhir MOORA">
+              <span>Y<sub>i</sub> =</span>
+              <span>&sum;<sub>j=1</sub><sup>g</sup> w<sub>j</sub>x*<sub>ij</sub></span>
+              <span>&minus;</span>
+              <span>&sum;<sub>j=g+1</sub><sup>n</sup> w<sub>j</sub>x*<sub>ij</sub></span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Alternatif</th>
+                  <th class="num-col">Max (Benefit)</th>
+                  <th class="num-col">Min (Cost)</th>
+                  <th class="num-col">Nilai Y<sub>i</sub></th>
+                  <th class="num-col">Peringkat</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calc-yi"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: BOBOT & PREFERENSI -->
+    <section id="view-bobot" role="tabpanel" aria-labelledby="tab-bobot" hidden>
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Profil kebutuhan pembeli</h2>
+          </div>
+          <button class="btn-secondary btn-secondary-sm" type="button" id="btn-reset-weights">Reset ke Default</button>
+        </div>
+
+        <div class="preset-grid" id="weight-presets" role="group" aria-label="Pilih profil bobot kebutuhan pembeli">
+          <button class="preset-card" type="button" data-preset="default" aria-pressed="true">
+            <span class="preset-card-title">Default / Seimbang</span>
+            <span class="preset-card-meta tabular">CPU 0,30 | GPU 0,25 | RAM 0,10 | Layar 0,10 | Harga 0,25</span>
+          </button>
+          <button class="preset-card" type="button" data-preset="performa" aria-pressed="false">
+            <span class="preset-card-title">Fokus Performa</span>
+            <span class="preset-card-meta tabular">CPU 0,35 | GPU 0,35 | RAM 0,10 | Layar 0,10 | Harga 0,10</span>
+          </button>
+          <button class="preset-card" type="button" data-preset="budget" aria-pressed="false">
+            <span class="preset-card-title">Hemat Budget</span>
+            <span class="preset-card-meta tabular">CPU 0,20 | GPU 0,20 | RAM 0,10 | Layar 0,10 | Harga 0,40</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Pengaturan bobot custom (wajib total = 1,00)</h2>
+          </div>
+          <span class="tag tag-success tabular" id="weights-total-badge">Total: 1,00 (Valid)</span>
+        </div>
+
+        <form id="form-weights" novalidate>
+          <div class="weights-grid" id="weights-inputs-grid"></div>
+
+          <div class="weight-total-bar" id="weight-total-bar">
+            <span class="weight-total-label">Total Bobot Masukan:</span>
+            <span class="weight-total-val tabular" id="weight-total-live">1,00</span>
+            <span class="weight-total-note" id="weight-total-note">Siap diterapkan.</span>
+          </div>
+
+          <div class="field-error" id="err-weights" style="margin-top: 12px;" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v5M12 16h.01"></path>
+            </svg>
+            <span id="err-weights-text"></span>
+          </div>
+
+          <div class="form-actions" style="margin-top: 20px;">
+            <button class="btn-primary" type="submit" id="btn-apply-weights">
+              <span>Terapkan Bobot</span>
+              <span class="btn-primary-disc" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SPK Pemilihan Laptop - Metode MOORA</span>
+    <a class="footer-link" href="#main-content">
+      <span>Kembali ke Atas</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6"></path>
+      </svg>
+    </a>
+  </footer>
+
+  <!-- Modal Konfirmasi Hapus Alternatif -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-dialog">
+      <h2 class="modal-title" id="delete-modal-title">Hapus alternatif laptop?</h2>
+      <p class="modal-body" id="delete-modal-desc">Alternatif yang dihapus akan langsung memperbarui perhitungan MOORA.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" type="button" id="btn-delete-cancel">Batal</button>
+        <button class="btn-danger-ghost" type="button" id="btn-delete-confirm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Sheet -->
+  <div class="mobile-sheet" id="mobile-menu-sheet" role="dialog" aria-modal="true" aria-label="Menu navigasi" hidden>
+    <div>
+      <div class="mobile-sheet-top">
+        <div class="brand">
+          <span class="brand-ring" aria-hidden="true"></span>
+          <span class="brand-name">SPK Pemilihan Laptop</span>
+        </div>
+        <button class="btn-secondary btn-secondary-sm" type="button" id="btn-close-mobile-menu">Tutup</button>
+      </div>
+      <div class="mobile-sheet-list">
+        <button class="mobile-sheet-item" type="button" data-mobile-view="ringkasan">Ringkasan</button>
+        <button class="mobile-sheet-item" type="button" data-mobile-view="data">Data &amp; Rubrik</button>
+        <button class="mobile-sheet-item" type="button" data-mobile-view="perhitungan">Perhitungan MOORA</button>
+        <button class="mobile-sheet-item" type="button" data-mobile-view="bobot">Bobot &amp; Preferensi</button>
+      </div>
+    </div>
+    <div class="mobile-sheet-footer">
+      <button class="btn-secondary" type="button" id="btn-reset-mobile">Reset Default</button>
+    </div>
+  </div>
+</body>
+</html>

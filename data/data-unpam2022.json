@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "judul": "SPK Pemilihan Spesifikasi Laptop High-End pada UD. Griya IT",
+    "metode": "MOORA (Multi-Objective Optimization on the Basis of Ratio Analysis)",
+    "sumberJurnal": "Premana dkk. (2022), Jurnal Informatika UNPAM, Vol. 7 No. 2, hal. 358-368"
+  },
+  "kriteria": [
+    {
+      "kode": "C01",
+      "nama": "Processor",
+      "bobot": 0.30,
+      "tipe": "benefit",
+      "satuan": "Benchmark / Model",
+      "keterangan": "Semakin tinggi performa benchmark semakin baik"
+    },
+    {
+      "kode": "C02",
+      "nama": "GPU",
+      "bobot": 0.25,
+      "tipe": "benefit",
+      "satuan": "3DMark / Model",
+      "keterangan": "Semakin tinggi skor grafis semakin baik"
+    },
+    {
+      "kode": "C03",
+      "nama": "RAM",
+      "bobot": 0.10,
+      "tipe": "benefit",
+      "satuan": "GB",
+      "keterangan": "Semakin besar kapasitas memori semakin baik"
+    },
+    {
+      "kode": "C04",
+      "nama": "Layar",
+      "bobot": 0.10,
+      "tipe": "benefit",
+      "satuan": "Hz",
+      "keterangan": "Semakin tinggi refresh rate semakin baik"
+    },
+    {
+      "kode": "C05",
+      "nama": "Harga",
+      "bobot": 0.25,
+      "tipe": "cost",
+      "satuan": "Rupiah",
+      "keterangan": "Semakin terjangkau harga semakin baik (beban cost lebih kecil)"
+    }
+  ],
+  "alternatif": [
+    {
+      "kode": "A01",
+      "nama": "ASUS ROG STRIX SCAR G533QM",
+      "spesifikasi": {
+        "processor": "AMD Ryzen 9-5800HX",
+        "gpu": "Nvidia RTX 3060 6GB",
+        "ramGb": 32,
+        "layarHz": 240,
+        "hargaRp": 28000000
+      },
+      "skor": { "C01": 5, "C02": 5, "C03": 5, "C04": 5, "C05": 5 },
+      "sumber": "Jurnal UNPAM 2022"
+    },
+    {
+      "kode": "A02",
+      "nama": "ASUS ROG STRIX-G G513IM",
+      "spesifikasi": {
+        "processor": "AMD Ryzen 7-4800H",
+        "gpu": "Nvidia RTX 3060 6GB",
+        "ramGb": 16,
+        "layarHz": 144,
+        "hargaRp": 22500000
+      },
+      "skor": { "C01": 2, "C02": 5, "C03": 4, "C04": 3, "C05": 4 },
+      "sumber": "Jurnal UNPAM 2022"
+    },
+    {
+      "kode": "A03",
+      "nama": "LENOVO LEGION 5 Pro",
+      "spesifikasi": {
+        "processor": "AMD Ryzen 7-5800H",
+        "gpu": "Nvidia RTX 3050Ti 4GB",
+        "ramGb": 16,
+        "layarHz": 165,
+        "hargaRp": 26500000
+      },
+      "skor": { "C01": 4, "C02": 3, "C03": 4, "C04": 4, "C05": 5 },
+      "sumber": "Jurnal UNPAM 2022"
+    },
+    {
+      "kode": "A04",
+      "nama": "LENOVO LEGION S7",
+      "spesifikasi": {
+        "processor": "Intel Core i7-10750H",
+        "gpu": "GTX 1660Ti 6GB",
+        "ramGb": 16,
+        "layarHz": 165,
+        "hargaRp": 22000000
+      },
+      "skor": { "C01": 1, "C02": 4, "C03": 4, "C04": 4, "C05": 4 },
+      "sumber": "Jurnal UNPAM 2022"
+    },
+    {
+      "kode": "A05",
+      "nama": "ASUS TUF DASH F15",
+      "spesifikasi": {
+        "processor": "Intel Core i7-11850H",
+        "gpu": "Nvidia RTX 3050Ti 4GB",
+        "ramGb": 16,
+        "layarHz": 144,
+        "hargaRp": 18500000
+      },
+      "skor": { "C01": 3, "C02": 3, "C03": 4, "C04": 3, "C05": 3 },
+      "sumber": "Jurnal UNPAM 2022"
+    },
+    {
+      "kode": "A06",
+      "nama": "ASUS TUF A15",
+      "spesifikasi": {
+        "processor": "AMD Ryzen 7-4800H",
+        "gpu": "Nvidia GTX 1650Ti 4GB",
+        "ramGb": 8,
+        "layarHz": 144,
+        "hargaRp": 16500000
+      },
+      "skor": { "C01": 2, "C02": 2, "C03": 3, "C04": 3, "C05": 3 },
+      "sumber": "Jurnal UNPAM 2022"
+    }
+  ]
+}
